@@ -4,8 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio Website</title>
+    <!-- Fetch the header background first, in the size this screen needs -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="images/background.webp"
+      media="(min-width: 601px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="images/phone-background.webp"
+      media="(max-width: 600px)"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin />
     <script
+      defer
       src="https://kit.fontawesome.com/517d7a7b1a.js"
       crossorigin="anonymous"
     ></script>
@@ -14,7 +33,7 @@
     <div id="header">
       <div class="container">
         <nav>
-          <img src="images/logo.PNG" class="logo" />
+          <img src="images/logo.PNG" class="logo" width="243" height="65" />
           <ul id="sidemenu">
             <li><a href="#header">Home</a></li>
             <li><a href="#about">About</a></li>
@@ -43,7 +62,13 @@
       <div class="container">
         <div class="row">
           <div class="about-col-1">
-            <img src="images/user.PNG" />
+            <img
+              src="images/user.webp"
+              width="520"
+              height="828"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div class="about-col-2">
             <h1 class="sub-title">About Me</h1>
@@ -240,7 +265,13 @@
         <h1 class="sub-title">My Projects</h1>
         <div class="work-list">
           <div class="work">
-            <img src="images/project12.png" />
+            <img
+              src="images/project12.webp"
+              width="900"
+              height="1322"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>TMchat - Chat Application</h3>
               <p>
@@ -255,7 +286,13 @@
             </div>
           </div>
           <div class="work">
-            <img src="images/project13.png" />
+            <img
+              src="images/project13.webp"
+              width="900"
+              height="1353"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>TMdent</h3>
               <p>
@@ -271,7 +308,13 @@
             </div>
           </div>
           <div class="work">
-            <img src="images/project11.png" />
+            <img
+              src="images/project11.webp"
+              width="900"
+              height="1343"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>BEATS MUSIC</h3>
               <p>
@@ -289,7 +332,13 @@
         </div>
         <div class="work-list more-projects" id="more-projects">
           <div class="work">
-            <img src="images/project9.png" />
+            <img
+              src="images/project9.webp"
+              width="819"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>Task Manager</h3>
               <p>
@@ -339,7 +388,13 @@
             </div>
           </div> -->
           <div class="work">
-            <img src="images/project10.jpg" />
+            <img
+              src="images/project10.webp"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>Tasklet <br />(React Native App)</h3>
               <p>
@@ -353,7 +408,13 @@
             </div>
           </div>
           <div class="work">
-            <img src="images/project5.png" />
+            <img
+              src="images/project5.webp"
+              width="650"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>Gesture Recognition</h3>
               <p>
@@ -369,7 +430,13 @@
             </div>
           </div>
           <div class="work">
-            <img src="images/project4.png" />
+            <img
+              src="images/project4.webp"
+              width="650"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="layer">
               <h3>Face Detection</h3>
               <p>
@@ -893,6 +960,19 @@
         // Init
         nextWord(words[0]);
         animate();
+
+        // Pause while the header is off screen, so the rest of the page scrolls smoothly
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            const visible = entries[entries.length - 1].isIntersecting;
+            if (visible && !animationId) {
+              animate();
+            } else if (!visible && animationId) {
+              cancelAnimationFrame(animationId);
+              animationId = null;
+            }
+          }).observe(canvas);
+        }
 
         // Mouse handlers
         function setMouse(e) {

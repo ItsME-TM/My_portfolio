@@ -14,7 +14,11 @@ body {
 #header {
   width: 100%;
   height: 100vh;
-  background-image: url(images/background.PNG);
+  background-color: #000;
+  /* The second image is a tiny blurred copy that shows until the real one arrives */
+  background-image:
+    url(images/background.webp),
+    url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASowABsAPpFAm0ilpCKhKqoAsBIJZQBTAA4uCqksxVsP9n7VAG3QAP77nPh29PEFsNT8wCBJgTV/nkFUYai9L25FW3KMFjpaW690UJF7QUvw1694UaV+mmX8jl1WGzgyNtXSkKOf4fLuTnT7fQ2pz6d4jtzqzJrlkHATih+eo5h6B2V/bz7KLLOLLPeNPdbGAAA=);
   background-size: cover;
   background-position: right;
 }
@@ -29,6 +33,7 @@ nav {
 }
 .logo {
   width: 140px;
+  height: auto;
 }
 nav ul li {
   display: inline-block;
@@ -224,6 +229,7 @@ nav ul li a:hover::after {
 }
 .work img {
   width: 100%;
+  height: auto;
   border-radius: 10px;
   display: block;
   transition: transform 0.5s;
@@ -382,7 +388,9 @@ nav .fa-solid.fa-bars {
 
 @media only screen and (max-width: 600px) {
   #header {
-    background-image: url(images/phone-background.PNG);
+    background-image:
+      url(images/phone-background.webp),
+      url(data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAAAwBgCdASokAEAAPpFCnEqlo6KhpXgKaLASCWMAU/X6UCFB5Vy4ZUbec6l664xXTTrdNY6GdQOFDvbcAP77nMTXpmRcA8gvKuQdCDdzSVEnUdF+ETBvwKyV0sVchh7C5j/ARtQNPw+M5sIYR3pMr744pdcTgxZR87NMNu0GhjLSyxr0A/0Y/t/L71V6XRw/MvHwoINsfKbj1zEN8zj73p6d8FpDD5QdbHZjEuBu5o58u0nxtV889kkuuHWbWeMS3BZ13JQHewtN57OPIxo1vUizPu+pUAS/8KrqxSkX5Mt+NSqkCD3l4V5woAA=);
   }
   .header-text {
     margin-top: 10%;
