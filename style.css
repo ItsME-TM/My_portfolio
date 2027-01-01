@@ -168,6 +168,80 @@ nav ul li a:hover::after {
   color: inherit;
 }
 
+/*--Experience--*/
+#experience {
+  padding: 30px 0;
+}
+.job-list {
+  margin-top: 50px;
+  border-left: 3px solid #262626;
+}
+.job {
+  position: relative;
+  padding: 0 0 40px 35px;
+}
+.job::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #262626;
+  border: 3px solid #27e6b4;
+  position: absolute;
+  left: -9px;
+  top: 2px;
+}
+.job.current::before {
+  background: #27e6b4;
+}
+.job-date {
+  color: #27e6b4;
+  font-size: 16px;
+  font-weight: 500;
+}
+.job h2,
+.paper h2 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 8px 0 4px;
+}
+.job h3,
+.paper h3 {
+  font-size: 17px;
+  font-weight: 400;
+  color: #bbb;
+}
+.job ul {
+  margin: 12px 0 0 18px;
+}
+.job li,
+.paper p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+/* keeps the six menu links on one row on tablets */
+@media only screen and (min-width: 601px) and (max-width: 900px) {
+  nav ul li {
+    margin: 10px 12px;
+  }
+}
+.to-confirm {
+  display: inline-block;
+  color: #080808;
+  background: #ffc832;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+.paper {
+  margin-top: 30px;
+  background: #262626;
+  padding: 35px 40px;
+  border-radius: 10px;
+}
+
 /*--Services--*/
 #services {
   padding: 30px 0;
