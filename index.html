@@ -3,1059 +3,239 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Website</title>
+    <title>Thushan Malaka Ranasinghe, computer engineer</title>
+    <meta name="description" content="Computer engineer from Gampaha, Sri Lanka. Ride a 3D train through my journey, projects and skills." />
+    <meta property="og:title" content="Thushan Malaka Ranasinghe" />
+    <meta property="og:description" content="Computer engineer from Gampaha, Sri Lanka. Ride a 3D train through my journey, projects and skills." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itsme-tm.github.io/My_portfolio/" />
+    <meta property="og:image" content="https://itsme-tm.github.io/My_portfolio/images/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fffdf5" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/yaldevi-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
-    <script
-      src="https://kit.fontawesome.com/517d7a7b1a.js"
-      crossorigin="anonymous"
-    ></script>
   </head>
   <body>
-    <div id="header">
-      <div class="container">
-        <nav>
-          <img src="images/logo.PNG" class="logo" />
-          <ul id="sidemenu">
-            <li><a href="#header">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">My Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <div id="sky" aria-hidden="true"><canvas id="scene"></canvas></div>
+
+    <header>
+      <a class="name" href="#start">Thushan</a>
+      <nav class="line" aria-label="Stops on this page">
+        <a href="#gampaha">Gampaha</a>
+        <a href="#jaffna">Jaffna</a>
+        <a href="#colombo">Colombo</a>
+        <a href="#horana">Horana</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="images/Thushan%20Ranasinghe.pdf" download aria-label="Download CV">CV</a>
+    </header>
+
+    <!-- data-x is where the train stands on the line while the section is on screen (see js/scene.js) -->
+    <main>
+      <section id="start" data-x="30">
+        <h1>Thushan Malaka Ranasinghe</h1>
+        <p>I'm a computer engineer who builds real-time web systems. Scroll to ride the line from my hometown to the work I do now.</p>
+        <div class="row">
+          <a class="btn" href="#projects">See my projects</a>
+          <button class="btn alt" type="button" data-horn>Sound the horn</button>
+          <a class="btn alt phone" href="images/Thushan%20Ranasinghe.pdf" download>Download CV</a>
+        </div>
+      </section>
+
+      <section class="stop" id="gampaha" data-x="85">
+        <article class="card ticket">
+          <div class="stub">
+            <img src="images/thushan-portrait.webp" alt="Thushan resting his chin on his hand, in glasses and a navy polo shirt" width="520" height="528" />
+            <div>
+              <dl>
+                <dt>Passenger</dt><dd>Thushan Malaka Ranasinghe</dd>
+                <dt>From</dt><dd>Gampaha</dd>
+                <dt>Degree</dt><dd>BSc Eng (Hons), Computer Engineering</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="tear">
+            <h2>Gampaha is home</h2>
+            <p class="when">2011 to 2019, Bandaranayake College</p>
+            <p>This is where the line starts. Since then I've built production web apps, moved old workflows onto modern stacks like Go, NestJS, React and Next.js, and published research on predicting cloud workloads.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="stop" id="jaffna" data-x="195">
+        <article class="card">
+          <h2>Jaffna made me an engineer</h2>
+          <p class="when">2021 to 2025, University of Jaffna</p>
+          <p>I went north for a BSc of Engineering (Hons) in Computer Engineering.</p>
+          <ul>
+            <li><h3>Published research</h3><p>Workload Prediction in Cloud Environment: Study of Temporal Convolutional Networks and Hybrid Deep Learning Models. Presented at the 9th IEEE SCSE conference, 2026.</p></li>
+            <li><h3>IEEEXtreme 16.0 and 17.0</h3><p>I competed in two editions of the 24-hour programming contest.</p></li>
           </ul>
-          <i class="fa-solid fa-bars" onclick="openmenu()"></i>
-        </nav>
-        <div class="header-text">
-          <!-- Static text -->
-          <!-- <p>Computer Engineering Undergraduate</p>
-          <h1>
-            Hi, I'm <span>Thushan Malaka Ranasinghe</span><br />
-            Welcome to my PortFolio
-          </h1> -->
-          <div id="particle-text" class="particle-text-container">
-            <canvas id="particleCanvas" class="particle-canvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- About Me -->
-    <div id="about">
-      <div class="container">
-        <div class="row">
-          <div class="about-col-1">
-            <img src="images/user.PNG" />
-          </div>
-          <div class="about-col-2">
-            <h1 class="sub-title">About Me</h1>
-            <p>
-              Results-driven Computer Engineering graduate with a strong
-              foundation in building production grade web applications and
-              enterprise solutions. Proven expertise in architecting real time
-              systems and migrating legacy workflows to modern tech stacks like
-              Go, NestJS, React and NextJS. Published researcher in Cloud
-              Workload Prediction with a deep interest in optimizing system
-              reliability and automation through CI/CD and Docker.
-            </p>
-            <div class="tab-titles">
-              <p class="tab-links active-link" onclick="opentab('skills')">
-                Skills
-              </p>
-              <p
-                class="tab-links"
-                onclick="opentab('Certifications and Awards')"
-              >
-                Certifications and Awards
-              </p>
-              <p class="tab-links" onclick="opentab('Education')">Education</p>
-            </div>
-            <!-- <div class="tab-contents active-tab" id="skills">
-              <ul>
-                <li>
-                  <span> Programming Languages </span><br />Python, Java, C++,
-                  Go, JavaScript, TypeScript
-                </li>
-                <li><span> Databases </span><br />MySQL, MongoDB, PostgreSQL, SQLite</li>
-                <li>
-                  <span> Web Technologies </span><br />CSS, HTML, React,
-                  Node.js, Express, NestJS, Next.js
-                </li>
-                <li>
-                  <span> Tools & Methodologies </span><br />
-                  GitHub, Git, Jira, Agile, BitBucket, Docker, Figma, Github Actions, Redis
-                </li>
-              </ul>
-            </div> -->
-            <div class="tab-contents active-tab" id="skills">
-              <ul>
-                <li>
-                  <span>Programming Languages</span><br />
-                  TypeScript, JavaScript, Go, Python, Java, C++
-                </li>
-                <li>
-                  <span>Backend Development</span><br />
-                  Node.js, NestJS, Express.js, Go (Gin), Socket.io, TypeORM,
-                  REST, GraphQL, JWT, OAuth, OpenID Connect
-                </li>
-                <li>
-                  <span>Frontend Development</span><br />
-                  React, Next.js, React Native (Expo), TailwindCSS, Zustand,
-                  Redux, Vite, Cypress, Playwright, ESLint, Prettier
-                </li>
-                <li>
-                  <span>Databases & Cloud</span><br />
-                  PostgreSQL, MongoDB, MySQL, Cloudflare R2, Firebase, Azure AD,
-                  Vercel, AWS, Google Cloud Platform (GCP)
-                </li>
-                <li>
-                  <span>DevOps & Tools</span><br />
-                  Docker, Docker Compose, Kubernetes, GitHub Actions (CI/CD),
-                  CircleCI, Travis CI, Git, Jira, Agile, Postman, Prisma, Jest
-                </li>
-              </ul>
-            </div>
-            <div class="tab-contents" id="Certifications and Awards">
-              <ul>
-                <li>
-                  <a
-                    href="https://coursera.org/share/9789c5fcd41969a85f3aa3260ebb4d08"
-                    target="_blank"
-                    ><span> Web Development</span></a
-                  ><br />
-                </li>
-                <li>
-                  <a
-                    href="https://coursera.org/share/390f80535f1e7f7e4e67fe157968178f"
-                    target="_blank"
-                    ><span> Python Data Structures</span></a
-                  ><br />
-                </li>
-                <li>
-                  <a
-                    href="  https://coursera.org/share/1e5896e8ddb78b6510cb25724b93e943"
-                    target="_blank"
-                    ><span> Python to Access Web Data</span></a
-                  ><br />
-                </li>
-                <li>
-                  <a
-                    href=" https://coursera.org/share/27f57b505a34c69950119f9d5c3e4064"
-                    target="_blank"
-                    ><span> Google IT Support</span></a
-                  ><br />
-                </li>
-                <li><span> IEEE Xtreme 16.0 </span><br /></li>
-                <li><span> IEEE Xtreme 17.0 </span><br /></li>
-              </ul>
-            </div>
-            <div class="tab-contents" id="Education">
-              <ul>
-                <li>
-                  <span>2011 - 2019</span><br />Bandaranayake College Gampaha
-                </li>
-                <li>
-                  <span>2021 - 2025</span><br />BSc. Engineering (Hons.) In
-                  Computer Engineering<br />University of Jaffna
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        </article>
+      </section>
 
-    <!-- Services -->
-    <div id="services">
-      <div class="container">
-        <h1 class="sub-title">My Services</h1>
-        <!-- <div class="services-list"> 
-          <div>
-            <i class="fa-solid fa-laptop"></i>
-            <h2>Web & Full-Stack Development</h2>
-            <p>
-              I develop scalable and dynamic web applications across the entire 
-              development lifecycle. I specialize in modern stacks like MERN, 
-              React/NestJS/PostgreSQL and Next.js, ensuring robust backend 
-              functionality and a smooth user experience with secure authentication and RESTful APIs.
-            </p>
+      <section class="stop" id="colombo" data-x="313">
+        <article class="card">
+          <h2>Colombo put my code to work</h2>
+          <div class="role">
+            <p class="when">March to September 2025</p>
+            <h3>Software Engineering Intern, Sri Lanka Telecom</h3>
+            <p>I led the move of a PHP workflow to React, Redux and NestJS with role-based access. Socket.io made ticket assignments instant, and Azure AD single sign-on secured them.</p>
           </div>
-          <div>
-            <i class="fa-solid fa-hexagon-nodes"></i>
-            <h2>Real-Time System & API Development</h2>
-            <p>
-              I engineer high-performance, real-time systems using technologies 
-              like Socket.io for instant communication and alerts. I design and 
-              optimize efficient RESTful APIs and database schemas to ensure system 
-              reliability under high-concurrency loads.
-            </p>
+          <div class="role">
+            <p class="when">October to December 2025</p>
+            <h3>Freelance</h3>
+            <p>I built an HR system in React and Node.js that keeps employee records in one place and automates payroll and leave.</p>
           </div>
-          <div>
-            <i class="fa-solid fa-mobile"></i>
-            <h2>Mobile App Development</h2>
-            <p>
-              I build cross-platform mobile apps with React Native, 
-              integrating authentication, APIs and smooth UI/UX. My 
-              experience includes using Expo and managing persistent 
-              storage with AsyncStorage for high-quality, native-feeling applications.
-            </p>
-          </div>
-        </div> -->
-        <div class="services-list">
-          <div>
-            <i class="fa-solid fa-code"></i>
-            <h2>Full-Stack & Backend Engineering</h2>
-            <p>
-              I architect scalable enterprise solutions and modern web
-              applications. Specializing in Go, NestJS, and Next.js, I migrate
-              legacy systems to high-performance architectures while ensuring
-              robust security through JWT and Azure AD.
-            </p>
-          </div>
-          <div>
-            <i class="fa-solid fa-server"></i>
-            <h2>Real-Time Systems & API Design</h2>
-            <p>
-              I engineer high-concurrency systems utilizing Socket.io for
-              real-time alerts and instant communication. I design optimized
-              PostgreSQL and MongoDB schemas and RESTful APIs to ensure
-              reliability and data integrity under heavy loads.
-            </p>
-          </div>
-          <div>
-            <i class="fa-solid fa-microchip"></i>
-            <h2>Cloud Research & DevOps Automation</h2>
-            <p>
-              I implement automated CI/CD pipelines and containerization using
-              Docker and GitHub Actions. As a published researcher in Cloud
-              Workload Prediction, I apply deep learning models to optimize
-              cloud resource management.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+        </article>
+      </section>
 
-    <!-- My Projects -->
-    <div id="projects">
-      <div class="container">
-        <h1 class="sub-title">My Projects</h1>
-        <div class="work-list">
-          <div class="work">
-            <img src="images/project12.png" />
-            <div class="layer">
-              <h3>TMchat - Chat Application</h3>
-              <p>
-                TMchat is a real-time MERN-based messaging app with JWT
-                authentication, Socket.io chat, Cloudinary profile management,
-                online status tracking, Arcjet security, and a sleek, responsive
-                UI built with React, TailwindCSS, DaisyUI, and Zustand.
-              </p>
-              <a href="https://github.com/ItsME-TM/TMchat" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-          <div class="work">
-            <img src="images/project13.png" />
-            <div class="layer">
-              <h3>TMdent</h3>
-              <p>
-                TMdent is a modern dental appointment platform built with
-                Next.js and PostgreSQL, featuring secure Clerk authentication,
-                automated Nodemailer confirmations and AI voice integration via
-                Vapi. It offers dedicated patient and admin dashboards with a
-                polished, responsive UI powered by TailwindCSS.
-              </p>
-              <a href="https://github.com/ItsME-TM/tmdent" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-          <div class="work">
-            <img src="images/project11.png" />
-            <div class="layer">
-              <h3>BEATS MUSIC</h3>
-              <p>
-                Developed a modern music streaming web app with Next.js and
-                React, featuring Firebase authentication, a custom lyric-aware
-                player, and curated playlists. This project demonstrates
-                full-stack integration, responsive UI design, and seamless user
-                interaction.
-              </p>
-              <a href="https://github.com/ItsME-TM/beats-music" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-        </div>
-        <div class="work-list more-projects" id="more-projects">
-          <div class="work">
-            <img src="images/project9.png" />
-            <div class="layer">
-              <h3>Task Manager</h3>
-              <p>
-                Developed a task management API with NestJS, TypeScript, and
-                PostgreSQL. Used JWT auth, RBAC, TypeORM, and MVC structure for
-                clean code, with full frontend integration support and data
-                validation.
-              </p>
-              <a
-                href="https://github.com/ItsME-TM/task-manager-NestJS"
-                target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-          <!-- <div class="work">
-            <img src="images/project1.png" />
-            <div class="layer">
-              <h3>React Native Mobile Application</h3>
-              <p>
-                Developed a mobile application using React Native, integrating
-                Firebase Authentication for secure user login, registration and
-                user profile management and utilized the Game of Thrones API.
-              </p>
-              <a
-                href="https://github.com/ItsME-TM/my_application"
-                target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div> -->
-          <!-- <div class="work">
-            <img src="images/project2.png" />
-            <div class="layer">
-              <h3>Lab Booking System</h3>
-              <p>
-                Contributed as a Software Developer to a lab booking
-                system built with the MERN stack. Developed both frontend and
-                backend features, ensuring a clean design and robust system
-                functionality.
-              </p>
-              <a
-                href="https://github.com/ItsME-TM/Comlab-Booking-System"
-                target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div> -->
-          <div class="work">
-            <img src="images/project10.jpg" />
-            <div class="layer">
-              <h3>Tasklet <br />(React Native App)</h3>
-              <p>
-                I built a cross-platform mobile app using React Native with
-                Expo, designed to manage shopping lists, task countdowns, and
-                quick idea notes.
-              </p>
-              <a href="https://github.com/ItsME-TM/Tasklet" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-          <div class="work">
-            <img src="images/project5.png" />
-            <div class="layer">
-              <h3>Gesture Recognition</h3>
-              <p>
-                Developed a real-time gesture recognition system using MediaPipe
-                and a feed-forward neural network. Optimized for real-time
-                performance and efficient hand gesture classification.
-              </p>
-              <a
-                href="https://github.com/ItsME-TM/computer_vision_gesture_recognition"
-                target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-          <div class="work">
-            <img src="images/project4.png" />
-            <div class="layer">
-              <h3>Face Detection</h3>
-              <p>
-                Created a custom CNN model and fine-tuned a pre-trained VGG16
-                model to classify real and fake faces. This project involved
-                advanced machine learning techniques and computer vision
-                principles.
-              </p>
-              <a
-                href="https://github.com/ItsME-TM/Real-Fake-Face-Detection"
-                target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div>
-          <!-- <div class="work">
-            <img src="images/project3.png" />
-            <div class="layer">
-              <h3>Light Weight Facebook</h3>
-              <p>
-                Built a basic social networking platform using PHP and MySQL,
-                implementing core functionalities such as friend management and
-                group creation.
-              </p>
-              <a href="https://github.com/ItsME-TM/Learn-PHP" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div> -->
-          <!-- <div class="work">
-            <img src="images/project6.png" />
-            <div class="layer">
-              <h3>Number Identifier</h3>
-              <p>
-                Developed a machine learning model to accurately recognize and
-                classify handwritten digits, and created a comprehensive Jupyter
-                Notebook to demonstrate the training and validation process.
-              </p>
-              <a
-                href="https://github.com/ItsME-TM/Number-Identifier"
-                target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div> -->
-          <!-- <div class="work">
-            <img src="images/project7.png" />
-            <div class="layer">
-              <h3>AIML Assistant</h3>
-              <p>
-                DDeveloped a voice-activated assistant using Python and AIML,
-                capable of performing simple tasks and engaging in basic
-                conversational interactions.
-              </p>
-              <a href="https://github.com/ItsME-TM/My-Assistant" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div> -->
-          <!-- <div class="work">
-            <img src="images/project8.png" />
-            <div class="layer">
-              <h3>My Website</h3>
-              <p>
-                I am building a personal portfolio website to showcase my
-                skills, projects, and experiences. The site highlights my
-                expertise in web development with an interactive and
-                user-friendly design.
-              </p>
-              <a href="https://github.com/ItsME-TM/My_portfolio" target="_blank"
-                ><i class="fa-solid fa-arrow-up-right-from-square"></i
-              ></a>
-            </div>
-          </div> -->
-        </div>
-        <button class="btn btn2 btn3">Show More</button>
-      </div>
-    </div>
+      <section class="stop" id="horana" data-x="433">
+        <article class="card">
+          <h2>Horana taught me to ship</h2>
+          <p class="when">December 2025 to March 2026</p>
+          <h3>Software Engineering Intern, Lead Innovationz</h3>
+          <ul>
+            <li><h3>Gamage Latex</h3><p>A full rubber management system in Go and React.</p></li>
+            <li><h3>myParcel</h3><p>Moved maps from the Google Maps API to OpenStreetMap to cut running costs, in .NET and Angular.</p></li>
+            <li><h3>LI Board</h3><p>Added scheduled and manual database backups with Node.js and React.</p></li>
+          </ul>
+        </article>
+      </section>
 
-    <!-- Contact -->
-    <div id="contact">
-      <div class="container">
-        <div class="row">
-          <div class="contact-left">
-            <h1 class="sub-title">Contact Me</h1>
-            <p>
-              <i class="fa-solid fa-envelope"></i>thushanmalaka123@gmail.com
-            </p>
-            <p><i class="fa-solid fa-mobile-screen"></i>(+94) 71 788 6186</p>
-            <div class="social-icons">
-              <a href="https://www.linkedin.com/in/thushan-malaka-1885851ba/"
-                ><i class="fa-brands fa-linkedin"></i
-              ></a>
-              <a href="https://github.com/ItsME-TM/"
-                ><i class="fa-brands fa-github"></i
-              ></a>
-            </div>
-            <a href="images/Thushan Ranasinghe.pdf" download class="btn btn2"
-              >Download CV</a
-            >
+      <section id="projects" data-x="545">
+        <div class="yard">
+        <div class="head">
+          <div>
+            <h2>Every carriage is a project</h2>
+            <p>Slide along the train to look inside.</p>
           </div>
-          <div class="contact-right">
+          <div class="row">
+            <button class="btn alt round" id="prev" type="button" aria-label="Previous projects">&larr;</button>
+            <button class="btn alt round" id="next" type="button" aria-label="More projects">&rarr;</button>
+          </div>
+        </div>
+        <ul class="train" tabindex="0" aria-label="Projects">
+          <li class="coach">
+            <img src="images/tmchat.webp" alt="TMchat preview" loading="lazy" width="800" height="671" />
+            <h3>TMchat</h3>
+            <p>Real-time chat with online status, JWT sign-in, profile photos and bot protection.</p>
+            <p class="tech">React, Node.js, MongoDB, Socket.io</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/TMchat" target="_blank" rel="noopener" aria-label="TMchat code on GitHub">Code</a><a href="https://chat-with-me-latest.onrender.com" target="_blank" rel="noopener" aria-label="TMchat live site">Live site</a></div>
+          </li>
+          <li class="coach">
+            <img src="images/tmdent.webp" alt="TMdent preview" loading="lazy" width="800" height="671" />
+            <h3>TMdent</h3>
+            <p>Dental appointments with patient and admin dashboards, email confirmations and an AI voice assistant.</p>
+            <p class="tech">Next.js, PostgreSQL, Prisma, Vapi</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/tmdent" target="_blank" rel="noopener" aria-label="TMdent code on GitHub">Code</a><a href="https://tmdent.vercel.app" target="_blank" rel="noopener" aria-label="TMdent live site">Live site</a></div>
+          </li>
+          <li class="coach">
+            <img src="images/beats-music.webp" alt="Beats Music preview" loading="lazy" width="800" height="671" />
+            <h3>Beats Music</h3>
+            <p>Music streaming with a lyric-aware player, playlists and Firebase sign-in.</p>
+            <p class="tech">Next.js, TypeScript, Firebase</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/beats-music" target="_blank" rel="noopener" aria-label="Beats Music code on GitHub">Code</a><a href="https://beats-music-nu.vercel.app" target="_blank" rel="noopener" aria-label="Beats Music live site">Live site</a></div>
+          </li>
+          <li class="coach">
+            <img src="images/task-manager.webp" alt="Task Manager preview" loading="lazy" width="800" height="671" />
+            <h3>Task Manager</h3>
+            <p>A task management API with role-based access, JWT sign-in and validated data.</p>
+            <p class="tech">NestJS, TypeORM, PostgreSQL</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/task-manager-NestJS" target="_blank" rel="noopener" aria-label="Task Manager code on GitHub">Code</a></div>
+          </li>
+          <li class="coach">
+            <img src="images/tasklet.webp" alt="Tasklet preview" loading="lazy" width="800" height="671" />
+            <h3>Tasklet</h3>
+            <p>A phone app for shopping lists, task countdowns and quick idea notes.</p>
+            <p class="tech">React Native, Expo</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/Tasklet" target="_blank" rel="noopener" aria-label="Tasklet code on GitHub">Code</a></div>
+          </li>
+          <li class="coach">
+            <img src="images/gesture.webp" alt="Gesture Recognition preview" loading="lazy" width="800" height="671" />
+            <h3>Gesture Recognition</h3>
+            <p>Reads hand gestures live from a camera with a feed-forward neural network.</p>
+            <p class="tech">Python, MediaPipe</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/computer_vision_gesture_recognition" target="_blank" rel="noopener" aria-label="Gesture Recognition code on GitHub">Code</a></div>
+          </li>
+          <li class="coach">
+            <img src="images/face-detection.webp" alt="Face Detection preview" loading="lazy" width="800" height="671" />
+            <h3>Face Detection</h3>
+            <p>Tells real faces from fake ones with a custom CNN and a fine-tuned VGG16.</p>
+            <p class="tech">Python, deep learning</p>
+            <div class="links"><a href="https://github.com/ItsME-TM/Real-Fake-Face-Detection" target="_blank" rel="noopener" aria-label="Face Detection code on GitHub">Code</a></div>
+          </li>
+        </ul>
+        <div class="freight">
+          <div><h3>Gamage Latex ERP</h3><p>Automates latex intake, billing and monthly settlements that used to be kept by hand.</p><p class="tech">Go (Gin), PostgreSQL, Cloudflare R2, React</p></div>
+          <div><h3>Rove</h3><p>A dating app with onboarding, mutual matches, live messages and online presence.</p><p class="tech">ASP.NET Core, Angular, SignalR, SQL Server</p></div>
+          <div><h3>Ameliorate, open source</h3><p>I wrote a script that removes orphaned records, and a GitHub Action that runs it weekly.</p><p class="tech">TypeScript, Prisma, GitHub Actions</p><div class="links"><a href="https://github.com/amelioro/ameliorate" target="_blank" rel="noopener" aria-label="Ameliorate code on GitHub">Code</a><a href="https://ameliorate.app" target="_blank" rel="noopener" aria-label="Ameliorate live site">Live site</a></div></div>
+        </div>
+        </div>
+      </section>
+
+      <section id="skills" data-x="605">
+        <div class="board">
+          <h2>What I work with</h2>
+          <dl>
+          <div><dt>Languages</dt><dd>TypeScript, JavaScript, Go, Python, Java, C++</dd></div>
+          <div><dt>Backend</dt><dd>Node.js, NestJS, Express.js, Go (Gin), Socket.io, TypeORM, REST, GraphQL, JWT, OAuth, OpenID Connect</dd></div>
+          <div><dt>Frontend</dt><dd>React, Next.js, React Native (Expo), TailwindCSS, Zustand, Redux, Vite, Cypress, Playwright, ESLint, Prettier</dd></div>
+          <div><dt>Databases and cloud</dt><dd>PostgreSQL, MongoDB, MySQL, Cloudflare R2, Firebase, Azure AD, Vercel, AWS, Google Cloud Platform (GCP)</dd></div>
+          <div><dt>DevOps and tools</dt><dd>Docker, Docker Compose, Kubernetes, GitHub Actions (CI/CD), CircleCI, Travis CI, Git, Jira, Agile, Postman, Prisma, Jest</dd></div>
+          </dl>
+          <div class="can">
+            <div><h3>Full-stack and backend</h3><p>I design scalable web applications and move legacy systems to faster architectures, secured with JWT and Azure AD.</p></div>
+            <div><h3>Real-time systems and APIs</h3><p>I build live alerts and messaging with Socket.io, on PostgreSQL and MongoDB schemas made for heavy loads.</p></div>
+            <div><h3>Cloud research and DevOps</h3><p>I automate delivery with Docker and GitHub Actions, and apply deep learning to cloud resource planning.</p></div>
+          </div>
+          <div class="certs"><span>Certificates:</span>
+          <a href="https://coursera.org/share/9789c5fcd41969a85f3aa3260ebb4d08" target="_blank" rel="noopener">Web Development</a>
+          <a href="https://coursera.org/share/390f80535f1e7f7e4e67fe157968178f" target="_blank" rel="noopener">Python Data Structures</a>
+          <a href="https://coursera.org/share/1e5896e8ddb78b6510cb25724b93e943" target="_blank" rel="noopener">Python to Access Web Data</a>
+          <a href="https://coursera.org/share/27f57b505a34c69950119f9d5c3e4064" target="_blank" rel="noopener">Google IT Support</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" data-x="664">
+        <div class="end">
+          <img src="images/thushan-jacket.webp" alt="Thushan in sunglasses and a navy track jacket, looking into the distance" width="590" height="910" loading="lazy" />
+          <div>
+            <h2>The next stop could be yours</h2>
+            <p>Tell me what you're building and where you want it to go.</p>
+            <div class="reach">
+              <a href="mailto:thushanmalaka123@gmail.com">thushanmalaka123@gmail.com</a>
+              <a href="tel:+94717886186">+94 71 788 6186</a>
+              <a href="https://www.linkedin.com/in/thushan-malaka-1885851ba/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/ItsME-TM/" target="_blank" rel="noopener">GitHub</a>
+              <a href="images/Thushan%20Ranasinghe.pdf" download>Download CV</a>
+            </div>
             <form name="submit-to-google-sheet">
-              <input type="text" name="Name" placeholder="Your Name" required />
-              <input
-                type="email"
-                name="Email"
-                placeholder="Your Email"
-                required
-              />
-              <textarea
-                name="Message"
-                row="6"
-                placeholder="Your Message"
-                required
-              ></textarea>
-              <button type="submit" class="btn btn2">Submit</button>
+              <label for="f-name">Your name<input id="f-name" type="text" name="Name" autocomplete="name" required /></label>
+              <label for="f-email">Your email<input id="f-email" type="email" name="Email" autocomplete="email" required /></label>
+              <label class="wide" for="f-message">Your message<textarea id="f-message" name="Message" required></textarea></label>
+              <div class="wide row">
+                <button type="submit" class="btn go">Send message</button>
+                <span id="msg" role="status"></span>
+              </div>
             </form>
-            <span id="msg"></span>
           </div>
         </div>
-      </div>
-      <div class="copyright">
-        <p>Created by Thushan Malaka | &copy; 2025 All rights reserved</p>
-      </div>
-    </div>
-
-    <script>
-      // Particle Text Effect (vanilla JS port)
-      (function () {
-        const canvas = document.getElementById("particleCanvas");
-        if (!canvas) return;
-
-        // Sizing
-        function sizeCanvas() {
-          // Make canvas responsive to header container width
-          const container = document.getElementById("particle-text");
-          const width = window.innerWidth;
-          const isMobile = width < 768;
-
-          // Adjust height based on device - much taller on mobile for multi-line text
-          let height;
-          if (isMobile) {
-            height = Math.max(400, Math.floor(width * 0.9));
-          } else {
-            height = Math.max(500, Math.floor(width * 0.5));
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-        }
-        sizeCanvas();
-        window.addEventListener("resize", sizeCanvas);
-
-        const ctx = canvas.getContext("2d");
-
-        // Different text for mobile (multi-line) vs desktop (single line)
-        const isMobileView = window.innerWidth < 768;
-        // Mobile uses arrays for multi-line display, desktop uses strings
-        const words = isMobileView
-          ? [
-              ["Welcome", "to my", "Portfolio"],
-              ["Hi, I'm", "Thushan", "Ranasinghe"],
-              ["Computer", "Engineering", "Graduate"],
-            ]
-          : [
-              "Computer Engineering Graduate",
-              "Hi, I'm Thushan Malaka Ranasinghe",
-              "Welcome to my PortFolio",
-            ];
-
-        /** Utility types as comments for clarity
-         * Particle has pos, vel, acc, target, colors
-         */
-        // Adjust pixel steps based on screen size (lower = more particles but slower)
-        const pixelSteps = isMobileView ? 1 : 2;
-        const drawAsPoints = true;
-
-        const mouse = { x: 0, y: 0, isPressed: false, isRightClick: false };
-        const particles = [];
-        let animationId = null;
-        let frameCount = 0;
-        let wordIndex = 0;
-        let wordFormedFrame = 0; // Track when word is formed
-        let isWordFormed = false; // Flag to pause when word is complete
-        const formationThreshold = 120; // Frames to wait for word to form (~2 sec)
-        const holdDuration = isMobileView ? 160 : 160; // Shorter hold on mobile (~2 sec vs ~3 sec)
-
-        function mag(x, y) {
-          return Math.sqrt(x * x + y * y);
-        }
-
-        function generateRandomPos(x, y, m) {
-          const randomX = Math.random() * 1000;
-          const randomY = Math.random() * 500;
-          let dx = randomX - x;
-          let dy = randomY - y;
-          const len = mag(dx, dy);
-          if (len > 0) {
-            dx = (dx / len) * m;
-            dy = (dy / len) * m;
-          }
-          return { x: x + dx, y: y + dy };
-        }
-
-        function Particle() {
-          this.pos = { x: 0, y: 0 };
-          this.vel = { x: 0, y: 0 };
-          this.acc = { x: 0, y: 0 };
-          this.target = { x: 0, y: 0 };
-
-          this.closeEnoughTarget = 100;
-          this.maxSpeed = 4; // Faster speed
-          this.maxForce = 0.15; // Good force for smooth movement
-          this.particleSize = 10;
-          this.isKilled = false;
-
-          this.startColor = { r: 0, g: 0, b: 0 };
-          this.targetColor = { r: 0, g: 0, b: 0 };
-          this.colorWeight = 0;
-          this.colorBlendRate = 0.01;
-        }
-
-        Particle.prototype.move = function () {
-          let proximityMult = 1;
-          const distance = mag(
-            this.pos.x - this.target.x,
-            this.pos.y - this.target.y,
-          );
-          if (distance < this.closeEnoughTarget) {
-            proximityMult = distance / this.closeEnoughTarget;
-          }
-
-          let tx = this.target.x - this.pos.x;
-          let ty = this.target.y - this.pos.y;
-          const tmag = mag(tx, ty);
-          if (tmag > 0) {
-            tx = (tx / tmag) * this.maxSpeed * proximityMult;
-            ty = (ty / tmag) * this.maxSpeed * proximityMult;
-          }
-
-          let sx = tx - this.vel.x;
-          let sy = ty - this.vel.y;
-          const smag = mag(sx, sy);
-          if (smag > 0) {
-            sx = (sx / smag) * this.maxForce;
-            sy = (sy / smag) * this.maxForce;
-          }
-
-          this.acc.x += sx;
-          this.acc.y += sy;
-
-          this.vel.x += this.acc.x;
-          this.vel.y += this.acc.y;
-          this.pos.x += this.vel.x;
-          this.pos.y += this.vel.y;
-          this.acc.x = 0;
-          this.acc.y = 0;
-        };
-
-        Particle.prototype.draw = function (ctx, asPoints) {
-          if (this.colorWeight < 1.0) {
-            this.colorWeight = Math.min(
-              this.colorWeight + this.colorBlendRate,
-              1.0,
-            );
-          }
-          const r = Math.round(
-            this.startColor.r +
-              (this.targetColor.r - this.startColor.r) * this.colorWeight,
-          );
-          const g = Math.round(
-            this.startColor.g +
-              (this.targetColor.g - this.startColor.g) * this.colorWeight,
-          );
-          const b = Math.round(
-            this.startColor.b +
-              (this.targetColor.b - this.startColor.b) * this.colorWeight,
-          );
-          ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-          if (asPoints) {
-            ctx.fillRect(this.pos.x, this.pos.y, 1, 1); // Larger particles for better quality
-          } else {
-            ctx.beginPath();
-            ctx.arc(
-              this.pos.x,
-              this.pos.y,
-              this.particleSize / 2,
-              0,
-              Math.PI * 2,
-            );
-            ctx.fill();
-          }
-        };
-
-        Particle.prototype.kill = function (width, height) {
-          if (!this.isKilled) {
-            const rp = generateRandomPos(
-              width / 2,
-              height / 2,
-              (width + height) / 2,
-            );
-            this.target.x = rp.x;
-            this.target.y = rp.y;
-            this.startColor = {
-              r:
-                this.startColor.r +
-                (this.targetColor.r - this.startColor.r) * this.colorWeight,
-              g:
-                this.startColor.g +
-                (this.targetColor.g - this.startColor.g) * this.colorWeight,
-              b:
-                this.startColor.b +
-                (this.targetColor.b - this.startColor.b) * this.colorWeight,
-            };
-            this.targetColor = { r: 0, g: 0, b: 0 };
-            this.colorWeight = 0;
-            this.isKilled = true;
-          }
-        };
-
-        function nextWord(word) {
-          const off = document.createElement("canvas");
-          off.width = canvas.width;
-          off.height = canvas.height;
-          const octx = off.getContext("2d");
-          octx.fillStyle = "white";
-
-          // Responsive font size based on screen width
-          const isMobile = canvas.width < 768;
-          const isTablet = canvas.width >= 768 && canvas.width < 1024;
-
-          let base;
-          let textX;
-          let maxWidth;
-          let textY;
-
-          if (isMobile) {
-            // Mobile: larger and wider font for multi-line display
-            base = Math.max(50, Math.floor(canvas.width * 0.13));
-            textX = canvas.width * 0.05;
-            maxWidth = canvas.width * 0.95;
-            textY = canvas.height * 0.2; // Start higher for multi-line
-          } else if (isTablet) {
-            // Tablet: medium sizing
-            base = Math.max(45, Math.floor(canvas.width * 0.06));
-            textX = canvas.width * 0.05;
-            maxWidth = canvas.width * 0.75;
-            textY = canvas.height * 0.4;
-          } else {
-            // Desktop: original sizing
-            base = Math.max(60, Math.floor(canvas.width * 0.065));
-            textX = canvas.width * 0.05;
-            maxWidth = canvas.width * 0.6;
-            textY = canvas.height * 0.4;
-          }
-
-          octx.font = `bold ${base}px Arial`;
-          octx.textAlign = "left";
-          octx.textBaseline = "middle";
-
-          // Handle multi-line text (array) vs single line (string)
-          if (Array.isArray(word)) {
-            // Multi-line: draw each line with proper spacing
-            const lineHeight = base * 1.3;
-            const totalHeight = word.length * lineHeight;
-            // Position text higher on mobile (at about 12% from top)
-            const startY = canvas.height * 0.1 + lineHeight / 2;
-
-            word.forEach((line, index) => {
-              octx.fillText(line, textX, startY + index * lineHeight, maxWidth);
-            });
-          } else {
-            // Single line
-            octx.fillText(word, textX, textY, maxWidth);
-          }
-
-          const imageData = octx.getImageData(
-            0,
-            0,
-            canvas.width,
-            canvas.height,
-          );
-          const pixels = imageData.data;
-
-          // Luminous/bright color palette that stands out on black background
-          const luminousColors = [
-            { r: 39, g: 230, b: 180 }, // Cyan/Teal
-            { r: 0, g: 255, b: 255 }, // Bright Cyan
-            { r: 255, g: 0, b: 255 }, // Magenta
-            { r: 0, g: 255, b: 128 }, // Spring Green
-            { r: 255, g: 100, b: 100 }, // Coral Red
-            { r: 100, g: 200, b: 255 }, // Sky Blue
-            { r: 255, g: 200, b: 50 }, // Golden Yellow
-            { r: 200, g: 100, b: 255 }, // Purple
-            { r: 50, g: 255, b: 200 }, // Aquamarine
-          ];
-          const newColor =
-            luminousColors[Math.floor(Math.random() * luminousColors.length)];
-
-          let pIndex = 0;
-          const coordsIndexes = [];
-          for (let i = 0; i < pixels.length; i += pixelSteps * 4)
-            coordsIndexes.push(i);
-          for (let i = coordsIndexes.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const tmp = coordsIndexes[i];
-            coordsIndexes[i] = coordsIndexes[j];
-            coordsIndexes[j] = tmp;
-          }
-
-          for (const coordIndex of coordsIndexes) {
-            const alpha = pixels[coordIndex + 3];
-            if (alpha > 0) {
-              const x = (coordIndex / 4) % canvas.width;
-              const y = Math.floor(coordIndex / 4 / canvas.width);
-
-              let particle;
-              if (pIndex < particles.length) {
-                particle = particles[pIndex];
-                particle.isKilled = false;
-                pIndex++;
-              } else {
-                particle = new Particle();
-                const rp = generateRandomPos(
-                  canvas.width / 2,
-                  canvas.height / 2,
-                  (canvas.width + canvas.height) / 2,
-                );
-                particle.pos.x = rp.x;
-                particle.pos.y = rp.y;
-                particle.maxSpeed = Math.random() * 6 + 4; // Faster particles
-                particle.maxForce = particle.maxSpeed * 0.05;
-                particle.particleSize = Math.random() * 6 + 6;
-                particle.colorBlendRate = Math.random() * 0.03 + 0.005; // Normal color blending
-                particles.push(particle);
-              }
-
-              particle.startColor = {
-                r:
-                  particle.startColor.r +
-                  (particle.targetColor.r - particle.startColor.r) *
-                    particle.colorWeight,
-                g:
-                  particle.startColor.g +
-                  (particle.targetColor.g - particle.startColor.g) *
-                    particle.colorWeight,
-                b:
-                  particle.startColor.b +
-                  (particle.targetColor.b - particle.startColor.b) *
-                    particle.colorWeight,
-              };
-              particle.targetColor = newColor;
-              particle.colorWeight = 0;
-              particle.target.x = x;
-              particle.target.y = y;
-            }
-          }
-
-          for (let i = pIndex; i < particles.length; i++) {
-            particles[i].kill(canvas.width, canvas.height);
-          }
-        }
-
-        function animate() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          // Check if most particles have reached their targets (word is formed)
-          let settledCount = 0;
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            p.move();
-            p.draw(ctx, drawAsPoints);
-
-            // Check if particle is close to target
-            const dist = mag(p.pos.x - p.target.x, p.pos.y - p.target.y);
-            if (dist < 5 && !p.isKilled) settledCount++;
-
-            if (p.isKilled) {
-              if (
-                p.pos.x < 0 ||
-                p.pos.x > canvas.width ||
-                p.pos.y < 0 ||
-                p.pos.y > canvas.height
-              ) {
-                particles.splice(i, 1);
-              }
-            }
-          }
-
-          if (mouse.isPressed && mouse.isLeftClick) {
-            for (const p of particles) {
-              const d = mag(p.pos.x - mouse.x, p.pos.y - mouse.y);
-              if (d < 50) p.kill(canvas.width, canvas.height);
-            }
-          }
-
-          frameCount++;
-
-          // Check if word is formed (most particles settled)
-          const activeParticles = particles.filter((p) => !p.isKilled).length;
-          if (
-            activeParticles > 0 &&
-            settledCount / activeParticles > 0.85 &&
-            !isWordFormed
-          ) {
-            isWordFormed = true;
-            wordFormedFrame = frameCount;
-          }
-
-          // After word is formed and held for holdDuration, transition to next word
-          if (isWordFormed && frameCount - wordFormedFrame > holdDuration) {
-            isWordFormed = false;
-            wordIndex = (wordIndex + 1) % words.length;
-            nextWord(words[wordIndex]);
-          }
-
-          animationId = requestAnimationFrame(animate);
-        }
-
-        // Init
-        nextWord(words[0]);
-        animate();
-
-        // Mouse handlers
-        function setMouse(e) {
-          const rect = canvas.getBoundingClientRect();
-          mouse.x = e.clientX - rect.left;
-          mouse.y = e.clientY - rect.top;
-        }
-
-        // Touch handlers for mobile
-        function setTouch(e) {
-          const rect = canvas.getBoundingClientRect();
-          const touch = e.touches[0];
-          mouse.x = touch.clientX - rect.left;
-          mouse.y = touch.clientY - rect.top;
-        }
-
-        canvas.addEventListener("mousedown", function (e) {
-          mouse.isPressed = true;
-          mouse.isLeftClick = e.button === 0; // Left click
-          setMouse(e);
-        });
-        canvas.addEventListener("mouseup", function () {
-          mouse.isPressed = false;
-          mouse.isLeftClick = false;
-        });
-        canvas.addEventListener("mousemove", function (e) {
-          setMouse(e);
-        });
-
-        // Touch events for mobile splash effect
-        canvas.addEventListener("touchstart", function (e) {
-          mouse.isPressed = true;
-          mouse.isLeftClick = true;
-          setTouch(e);
-        });
-        canvas.addEventListener("touchend", function () {
-          mouse.isPressed = false;
-          mouse.isLeftClick = false;
-        });
-        canvas.addEventListener("touchmove", function (e) {
-          setTouch(e);
-        });
-
-        canvas.addEventListener("contextmenu", function (e) {
-          e.preventDefault();
-        });
-
-        // Cleanup on page unload
-        window.addEventListener("beforeunload", function () {
-          if (animationId) cancelAnimationFrame(animationId);
-        });
-      })();
-    </script>
-
-    <script>
-      document
-        .querySelector(".btn.btn2.btn3")
-        .addEventListener("click", function () {
-          let moreProjects = document.getElementById("more-projects");
-          let showMoreBtn = this;
-
-          if (moreProjects.classList.contains("show")) {
-            moreProjects.classList.remove("show");
-            showMoreBtn.innerText = "Show More";
-          } else {
-            moreProjects.classList.add("show");
-            showMoreBtn.innerText = "Show Less";
-          }
-        });
-    </script>
-
-    <script>
-      var tablinks = document.getElementsByClassName("tab-links");
-      var tabcontents = document.getElementsByClassName("tab-contents");
-
-      function setDesktopAboutTabHeight() {
-        if (window.innerWidth <= 600) {
-          for (var mobileTab of tabcontents) {
-            mobileTab.style.minHeight = "";
-          }
-          return;
-        }
-
-        var tallestTabHeight = 0;
-
-        for (var tabcontent of tabcontents) {
-          var isActive = tabcontent.classList.contains("active-tab");
-          tabcontent.style.minHeight = "0px";
-
-          if (!isActive) {
-            tabcontent.style.display = "block";
-            tabcontent.style.visibility = "hidden";
-          }
-
-          tallestTabHeight = Math.max(
-            tallestTabHeight,
-            tabcontent.scrollHeight,
-          );
-
-          if (!isActive) {
-            tabcontent.style.display = "";
-            tabcontent.style.visibility = "";
-          }
-        }
-
-        if (tallestTabHeight > 0) {
-          for (var desktopTab of tabcontents) {
-            desktopTab.style.minHeight = tallestTabHeight + "px";
-          }
-        }
-      }
-
-      function opentab(tabname) {
-        for (tablink of tablinks) {
-          tablink.classList.remove("active-link");
-        }
-        for (tabcontent of tabcontents) {
-          tabcontent.classList.remove("active-tab");
-        }
-        event.currentTarget.classList.add("active-link");
-        document.getElementById(tabname).classList.add("active-tab");
-
-        setDesktopAboutTabHeight();
-      }
-
-      setDesktopAboutTabHeight();
-      window.addEventListener("resize", setDesktopAboutTabHeight);
-    </script>
-    <script>
-      var sidemenu = document.getElementById("sidemenu");
-
-      function openmenu() {
-        sidemenu.style.right = "0";
-      }
-      function closemenu() {
-        sidemenu.style.right = "-100%";
-      }
-
-      // Auto-close menu when a link is clicked
-      document.querySelectorAll("#sidemenu li a").forEach((link) => {
-        link.addEventListener("click", () => {
-          closemenu();
-        });
-      });
-    </script>
-    <script>
-      const scriptURL =
-        "https://script.google.com/macros/s/AKfycbxHGXwf71pGOqCMSKVhPh1jOdKewJKrjo6RsczMTP_S6lYAPUwxLix7krETgg7p3NN-Hg/exec";
-      const form = document.forms["submit-to-google-sheet"];
-      const msg = document.getElementById("msg");
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        fetch(scriptURL, { method: "POST", body: new FormData(form) })
-          .then((response) => {
-            msg.innerHTML = "Message Sent Successfully!";
-            setTimeout(function () {
-              msg.innerHTML = "";
-            }, 5000);
-            form.reset();
-          })
-          .catch((error) => console.error("Error!", error.message));
-      });
-    </script>
+      </section>
+    </main>
+
+    <footer>
+      <span>Designed and built by Thushan Malaka, &copy; 2027</span>
+      <span>Set in Yaldevi, a Sri Lankan typeface named after the Colombo to Jaffna train</span>
+    </footer>
+
+    <script src="vendor/three.min.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
