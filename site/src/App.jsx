@@ -4,6 +4,7 @@ import "@fontsource/bagel-fat-one/latin-400.css";
 import "./style.css";
 import jacket from "./assets/thushan-jacket.webp";
 import poster from "./assets/room.webp";
+import posterNight from "./assets/room-night.webp";
 import { jobs, featured, more, skills, certificates } from "./content.js";
 
 const CV = "images/Thushan%20Ranasinghe.pdf";
@@ -63,7 +64,8 @@ export default function App() {
   const canvas = useRef(null), pins = useRef({}), room = useRef(null);
   const [live, setLive] = useState(false); // true once the 3D room is on screen
   const [here, setHere] = useState("top");
-  const [night, setNight] = useState(false);
+  const [night, setNight] = useState(true); // the room opens with the lights off
+  const dark = useRef(true);
   const [quack, setQuack] = useState("");
 
   useEffect(() => {
@@ -87,6 +89,7 @@ export default function App() {
     import("./room.js")
       .then((m) => m.default(canvas.current, {
         base: "./assets/room/",
+        dark: dark.current,
         still: matchMedia("(prefers-reduced-motion: reduce)").matches,
         pins: pins.current,
         onReady: () => !gone && setLive(true),
@@ -94,16 +97,17 @@ export default function App() {
         onLamp: () => setNight((n) => !n),
         onQuack: setQuack,
       }))
-      .then((r) => { if (gone) return r.stop(); room.current = r; visit(); })
+      .then((r) => { if (gone) return r.stop(); room.current = r; r.night(dark.current); visit(); })
       .catch((e) => console.warn("The 3D room is off, showing a picture instead.", e));
     return () => { gone = true; removeEventListener("scroll", onScroll); cancelAnimationFrame(tick); room.current?.stop(); room.current = null; };
   }, []);
 
   useEffect(() => {
+    dark.current = night;
     document.documentElement.classList.toggle("night", night);
     document.querySelector('meta[name="theme-color"]').content = night ? "#161b46" : "#ffb627";
     room.current?.night(night);
-  }, [night, live]);
+  }, [night]);
 
   useEffect(() => {
     if (!quack) return;
@@ -138,7 +142,7 @@ export default function App() {
             <p>Computer engineer from Gampaha, Sri Lanka. I build real-time web systems and full-stack products.</p>
             <p className="tip">This is my room. Tap anything in it, or scroll for the tour.</p>
           </div>
-          <img className="poster" src={poster} alt="" width="1100" height="880" />
+          <img className="poster" src={night ? posterNight : poster} alt="" width="1100" height="880" />
         </section>
 
         <Section id="about" title="About me">

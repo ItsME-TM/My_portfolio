@@ -20,7 +20,7 @@ const QUACKS = ["Quack. So, what did you expect it to do?", "Quack. Did you read
 const FOV = 22;
 const SPREAD = 2 * Math.tan((FOV * Math.PI) / 360);
 
-export default async function startRoom(canvas, { base, still, onReady, pins, onPick, onLamp, onQuack }) {
+export default async function startRoom(canvas, { base, dark, still, onReady, pins, onPick, onLamp, onQuack }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -119,7 +119,8 @@ export default async function startRoom(canvas, { base, still, onReady, pins, on
   const photo = await new T.TextureLoader().loadAsync(portrait);
   photo.colorSpace = T.SRGBColorSpace;
   photo.anisotropy = 8;
-  add(new T.Mesh(new T.PlaneGeometry(0.94, 0.96), new T.MeshStandardMaterial({ map: photo, roughness: 0.7 })), -2.42, 2.3, 0.95, "about").rotation.y = Math.PI / 2;
+  const face = add(new T.Mesh(new T.PlaneGeometry(0.94, 0.96), new T.MeshStandardMaterial({ map: photo, roughness: 0.7 })), -2.42, 2.3, 0.95, "about");
+  face.rotation.y = Math.PI / 2;
 
   // furniture
   const loader = new GLTFLoader().setPath(base);
@@ -223,10 +224,11 @@ export default async function startRoom(canvas, { base, still, onReady, pins, on
     for (const k of ["dist", "sx", "sy", "night", "turn"]) { left += Math.abs(goal[k] - now[k]); now[k] += (goal[k] - now[k]) * step; }
 
     const n = now.night;
-    hemi.intensity = 2.1 - 1.75 * n;
+    hemi.intensity = 2.1 - 1.5 * n;
     sun.intensity = 2.6 - 2.45 * n;
     lamp.intensity = 26 * n;
     glow.intensity = 9 * n;
+    face.material.color.setScalar(1 - 0.72 * n); // the lamp is right beside it
     pane.material.color.setRGB(0.35 - 0.3 * n, 0.77 - 0.7 * n, 1 - 0.75 * n);
 
     cam.position.copy(now.at).addScaledVector(v.copy(now.dir).applyAxisAngle(up, now.turn), now.dist);
@@ -285,8 +287,9 @@ export default async function startRoom(canvas, { base, still, onReady, pins, on
   ro.observe(canvas);
 
   resize();
+  goal.night = dark ? 1 : 0;
   // open a little further out, then settle
-  Object.assign(now, { dist: goal.dist * 1.25, sx: goal.sx, sy: goal.sy, turn: -0.4 });
+  Object.assign(now, { night: dark ? 1 : 0, dist: goal.dist * 1.25, sx: goal.sx, sy: goal.sy, turn: -0.4 });
   now.at.copy(goal.at);
   now.dir.copy(goal.dir);
   onReady();
