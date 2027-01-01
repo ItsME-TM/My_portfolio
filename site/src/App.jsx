@@ -1,59 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/bagel-fat-one/latin-400.css";
 import "./style.css";
-import AnimatedContent from "./reactbits/AnimatedContent.jsx";
-import LightRays from "./reactbits/LightRays.jsx";
-import MagicBento from "./reactbits/MagicBento.jsx";
-import ScrollStack, { ScrollStackItem } from "./reactbits/ScrollStack.jsx";
-import SpotlightCard from "./reactbits/SpotlightCard.jsx";
-import StarBorder from "./reactbits/StarBorder.jsx";
-import TextType from "./reactbits/TextType.jsx";
-import Badge from "./Badge.jsx";
-import Logos from "./Logos.jsx";
 import jacket from "./assets/thushan-jacket.webp";
-import { roles, jobs, featured, more, skills, certificates } from "./content.js";
+import poster from "./assets/room.webp";
+import { jobs, featured, more, skills, certificates } from "./content.js";
 
-const MINT = "#27e6b4";
-const GLOW = "rgba(39, 230, 180, 0.28)";
 const CV = "images/Thushan%20Ranasinghe.pdf";
 const SHEET =
   "https://script.google.com/macros/s/AKfycbxHGXwf71pGOqCMSKVhPh1jOdKewJKrjo6RsczMTP_S6lYAPUwxLix7krETgg7p3NN-Hg/exec";
 const out = { target: "_blank", rel: "noopener" };
-
-const about = [
-  {
-    label: "University of Jaffna", title: "BSc Eng (Hons) in Computer Engineering",
-    description: "2021 to 2025. Before that, Bandaranayake College in Gampaha.",
-  },
-  {
-    label: "Research", title: "Published at IEEE SCSE 2026",
-    description: "Predicting cloud workloads with Temporal Convolutional Networks and hybrid deep learning models.",
-  },
-  {
-    label: "About me", title: "I like systems that answer right away",
-    description: (
-      <>
-        <p>I build production web apps and move old workflows onto modern stacks like Go, NestJS, React and Next.js.</p>
-        <img src={jacket} alt="Thushan in sunglasses and a navy track jacket" width="590" height="910" loading="lazy" />
-      </>
-    ),
-  },
-  {
-    label: "What I can do for you", title: "From database to deploy",
-    description: (
-      <ul>
-        <li><b>Full-stack and backend.</b> Scalable web apps, secured with JWT and Azure AD.</li>
-        <li><b>Real-time systems.</b> Live alerts and messaging with Socket.io, on PostgreSQL and MongoDB.</li>
-        <li><b>Cloud and DevOps.</b> Automated delivery with Docker and GitHub Actions.</li>
-      </ul>
-    ),
-  },
-  { label: "Competitions", title: "IEEEXtreme 16.0 and 17.0", description: "Two rounds of the 24-hour programming contest." },
-  {
-    label: "Certificates", title: "Four on Coursera",
-    description: <div className="certs">{certificates.map(([n, h]) => <a key={h} href={h} {...out}>{n}</a>)}</div>,
-  },
-].map((c) => ({ ...c, color: "var(--panel)" }));
+const places = [["about", "About"], ["experience", "Work"], ["projects", "Projects"], ["research", "Research"], ["skills", "Skills"], ["contact", "Contact"]];
 
 const Links = ({ name, code, live }) => (
   <div className="links">
@@ -86,138 +43,176 @@ function Contact() {
       <label htmlFor="f-email">Your email<input id="f-email" type="email" name="Email" autoComplete="email" required /></label>
       <label htmlFor="f-message" className="wide">Your message<textarea id="f-message" name="Message" required /></label>
       <div className="wide send">
-        <StarBorder type="submit" color={MINT} speed="4s" thickness={2} disabled={busy}>Send message</StarBorder>
+        <button className="btn" type="submit" disabled={busy}>Send message</button>
         <span role="status">{status}</span>
       </div>
     </form>
   );
 }
 
+const Section = ({ id, title, children }) => (
+  <section id={id}>
+    <div className="card">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  </section>
+);
+
 export default function App() {
-  // starts false so the first render matches the prerendered page
-  const [still, setStill] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const canvas = useRef(null), pins = useRef({}), room = useRef(null);
+  const [live, setLive] = useState(false); // true once the 3D room is on screen
+  const [here, setHere] = useState("top");
+  const [night, setNight] = useState(false);
+  const [quack, setQuack] = useState("");
+
   useEffect(() => {
-    setStill(matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setMounted(true);
+    let gone = false, tick = 0;
+    const visit = () => {
+      tick = 0;
+      const line = innerHeight * 0.6;
+      let key = "top";
+      for (const [id] of places) if (document.getElementById(id).getBoundingClientRect().top < line) key = id;
+      setHere(key);
+      room.current?.go(key);
+      if (key === "projects") {
+        const middle = innerHeight / 2;
+        const gaps = [...document.querySelectorAll(".project")].map((el) => { const r = el.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - middle); });
+        room.current?.show(gaps.indexOf(Math.min(...gaps)));
+      }
+    };
+    const onScroll = () => { tick ||= requestAnimationFrame(visit); };
+    addEventListener("scroll", onScroll, { passive: true });
+    visit();
+    import("./room.js")
+      .then((m) => m.default(canvas.current, {
+        base: "./assets/room/",
+        still: matchMedia("(prefers-reduced-motion: reduce)").matches,
+        pins: pins.current,
+        onReady: () => !gone && setLive(true),
+        onPick: (key) => { location.hash === "#" + key ? document.getElementById(key).scrollIntoView() : (location.hash = key); },
+        onLamp: () => setNight((n) => !n),
+        onQuack: setQuack,
+      }))
+      .then((r) => { if (gone) return r.stop(); room.current = r; visit(); })
+      .catch((e) => console.warn("The 3D room is off, showing a picture instead.", e));
+    return () => { gone = true; removeEventListener("scroll", onScroll); cancelAnimationFrame(tick); room.current?.stop(); room.current = null; };
   }, []);
-  const moving = mounted && !still;
-  const [webgl, setWebgl] = useState(false);
-  useEffect(() => setWebgl(!!document.createElement("canvas").getContext("webgl2")), []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("night", night);
+    document.querySelector('meta[name="theme-color"]').content = night ? "#161b46" : "#ffb627";
+    room.current?.night(night);
+  }, [night, live]);
+
+  useEffect(() => {
+    if (!quack) return;
+    room.current?.wake();
+    const t = setTimeout(() => setQuack(""), 4000);
+    return () => clearTimeout(t);
+  }, [quack]);
 
   return (
-    <>
+    <div className={`site${live ? " live" : ""}${here === "top" ? " home" : ""}`}>
+      <div className="stage" aria-hidden="true">
+        <canvas ref={canvas} />
+        {places.map(([id, label]) => (
+          <a key={id} ref={(el) => { pins.current[id] = el; }} className="pin" href={"#" + id} tabIndex={-1}>{label}</a>
+        ))}
+        <p ref={(el) => { pins.current.duck = el; }} className={`quack${quack ? " on" : ""}`}>{quack}</p>
+      </div>
+
       <header>
         <a className="name" href="#top">Thushan</a>
         <nav aria-label="Main">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+          {places.map(([id, label]) => <a key={id} href={"#" + id} aria-current={here === id ? "true" : undefined}>{label}</a>)}
         </nav>
-        <a className="btn small" href={CV} download>CV<span className="sr"> download</span></a>
+        <button className="btn light" type="button" aria-pressed={night} onClick={() => setNight(!night)}>{night ? "Lights on" : "Lights off"}</button>
+        <a className="btn" href={CV} download>CV<span className="sr"> download</span></a>
       </header>
 
       <main>
         <section className="hero" id="top">
-          {moving && webgl && (
-            <div className="rays" aria-hidden="true">
-              <LightRays raysColor={MINT} raysSpeed={0.8} lightSpread={1.1} rayLength={3} fadeDistance={1.6} mouseInfluence={0.08} noiseAmount={0.05} />
-            </div>
-          )}
-          <div className="intro">
-            <h1>Hi, I'm Thushan Malaka</h1>
-            <p className="typed">
-              <span className="sr">I build {roles.join(", ")}.</span>
-              <span aria-hidden="true">I build {moving ? <TextType as="span" text={roles} textColors={[MINT]} typingSpeed={55} pauseDuration={1800} cursorCharacter="_" /> : roles[0]}</span>
-            </p>
-            <p>A computer engineer from Gampaha, Sri Lanka, and a published researcher in cloud workload prediction.</p>
-            <div className="row">
-              <a className="btn" href="#projects">See my projects</a>
-              <a className="btn line" href="#contact">Get in touch</a>
-            </div>
-          </div>
-          <Badge still={still || !webgl} />
-        </section>
-
-        <div className="loop"><Logos still={still} /></div>
-
-        <section id="about">
-          <h2>About me</h2>
-          <MagicBento cards={about} textAutoHide={false} enableTilt={false} enableMagnetism={false} disableAnimations={still} />
-        </section>
-
-        <section id="experience">
-          <h2>Where I've worked</h2>
-          <div className="jobs">
-            {jobs.map((j, i) => {
-              const card = (
-                <SpotlightCard className="job" spotlightColor={GLOW}>
-                  <p className="when">{j.when}</p>
-                  <h3>{j.title}</h3>
-                  <p className="place">{j.place}</p>
-                  <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                </SpotlightCard>
-              );
-              return still ? <div key={j.when}>{card}</div> : <AnimatedContent key={j.when} distance={60} delay={i * 0.12}>{card}</AnimatedContent>;
-            })}
-          </div>
-        </section>
-
-        <section id="projects">
-          <h2>Things I've built</h2>
-          <ScrollStack>
-            {featured.map((p) => (
-              <ScrollStackItem key={p.name}>
-                <div className="project">
-                  <div>
-                    <h3>{p.name}</h3>
-                    <p>{p.text}</p>
-                    <ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <Links {...p} />
-                  </div>
-                  <img src={p.image} alt={`${p.name} preview`} width="800" height="671" loading="lazy" />
-                </div>
-              </ScrollStackItem>
-            ))}
-          </ScrollStack>
-          <div className="more">
-            {more.map((p) => (
-              <SpotlightCard key={p.name} spotlightColor={GLOW}>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-                <p className="tech">{p.tech}</p>
-                <Links {...p} />
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-
-        <section id="skills">
-          <h2>My toolbox</h2>
-          <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        </section>
-
-        <section id="contact">
           <div>
-            <h2>Let's build something</h2>
-            <p>Tell me what you have in mind.</p>
-            <ul className="reach">
-              <li><a href="mailto:thushanmalaka123@gmail.com">thushanmalaka123@gmail.com</a></li>
-              <li><a href="tel:+94717886186">+94 71 788 6186</a></li>
-              <li><a href="https://www.linkedin.com/in/thushan-malaka-1885851ba/" {...out}>LinkedIn</a></li>
-              <li><a href="https://github.com/ItsME-TM/" {...out}>GitHub</a></li>
-            </ul>
+            <h1>Thushan Malaka</h1>
+            <p>Computer engineer from Gampaha, Sri Lanka. I build real-time web systems and full-stack products.</p>
+            <p className="tip">This is my room. Tap anything in it, or scroll for the tour.</p>
           </div>
-          <Contact />
+          <img className="poster" src={poster} alt="" width="1100" height="880" />
         </section>
-      </main>
 
-      <footer>
-        <span>Thushan Malaka Ranasinghe, © 2027</span>
-        <span>Animated with <a href="https://reactbits.dev" {...out}>React Bits</a></span>
-      </footer>
-    </>
+        <Section id="about" title="About me">
+          <div className="me">
+            <div>
+              <p>I like systems that answer right away. I build production web apps and move old workflows onto modern stacks like Go, NestJS, React and Next.js.</p>
+              <h3>BSc Eng (Hons) in Computer Engineering</h3>
+              <p>University of Jaffna, 2021 to 2025. Before that, Bandaranayake College in Gampaha.</p>
+              <h3>IEEEXtreme 16.0 and 17.0</h3>
+              <p>Two rounds of the 24-hour programming contest.</p>
+            </div>
+            <img src={jacket} alt="Thushan in sunglasses and a navy track jacket" width="642" height="827" loading="lazy" />
+          </div>
+          <h3>What I can do for you</h3>
+          <ul>
+            <li><b>Full-stack and backend.</b> Scalable web apps, secured with JWT and Azure AD.</li>
+            <li><b>Real-time systems.</b> Live alerts and messaging with Socket.io, on PostgreSQL and MongoDB.</li>
+            <li><b>Cloud and DevOps.</b> Automated delivery with Docker and GitHub Actions.</li>
+          </ul>
+        </Section>
+
+        <Section id="experience" title="Where I've worked">
+          {jobs.map((j) => (
+            <article key={j.when}>
+              <h3>{j.title}</h3>
+              <p className="sub">{j.place}, {j.when}</p>
+              <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </article>
+          ))}
+        </Section>
+
+        <Section id="projects" title="Things I've built">
+          {featured.map((p) => (
+            <article className="project" key={p.name}>
+              <img src={p.image} alt={`${p.name} preview`} width="800" height="671" loading="lazy" />
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <p className="sub">{p.tech.join(", ")}</p>
+              <Links {...p} />
+            </article>
+          ))}
+          <h3 className="also">Also on my shelf</h3>
+          {more.map((p) => (
+            <details key={p.name}>
+              <summary>{p.name}</summary>
+              <p>{p.text}</p>
+              <p className="sub">{p.tech}</p>
+              <Links {...p} />
+            </details>
+          ))}
+        </Section>
+
+        <Section id="research" title="What I've studied">
+          <h3>Published at IEEE SCSE 2026</h3>
+          <p>Predicting cloud workloads with Temporal Convolutional Networks and hybrid deep learning models.</p>
+          <h3>Coursera certificates</h3>
+          <ul>{certificates.map(([n, h]) => <li key={h}><a href={h} {...out}>{n}</a></li>)}</ul>
+        </Section>
+
+        <Section id="skills" title="My building blocks">
+          <dl>{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </Section>
+
+        <Section id="contact" title="Drop me a letter">
+          <Contact />
+          <ul className="reach">
+            <li><a href="mailto:thushanmalaka123@gmail.com">thushanmalaka123@gmail.com</a></li>
+            <li><a href="tel:+94717886186">+94 71 788 6186</a></li>
+            <li><a href="https://www.linkedin.com/in/thushan-malaka-1885851ba/" {...out}>LinkedIn</a></li>
+            <li><a href="https://github.com/ItsME-TM/" {...out}>GitHub</a></li>
+          </ul>
+          <footer>Thushan Malaka Ranasinghe, © 2027. Furniture by <a href="https://kaylousberg.com" {...out}>Kay Lousberg</a> and <a href="https://www.isalousberg.com" {...out}>Isa Lousberg</a>.</footer>
+        </Section>
+      </main>
+    </div>
   );
 }

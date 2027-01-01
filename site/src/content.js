@@ -6,8 +6,6 @@ import tasklet from "./assets/tasklet.webp";
 
 const gh = "https://github.com/ItsME-TM/";
 
-export const roles = ["real-time web systems", "full-stack products", "APIs in Go and NestJS", "automated pipelines"];
-
 export const jobs = [
   {
     when: "Dec 2025 to Mar 2026", title: "Software Engineering Intern", place: "Lead Innovationz, Horana",

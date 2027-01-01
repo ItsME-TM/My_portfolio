@@ -1,5 +1,0 @@
-.logoloop { position: relative; overflow: hidden; }
-.logoloop__track { display: flex; width: max-content; will-change: transform; }
-.logoloop__list { display: flex; margin: 0; padding: 0; list-style: none; }
-.logoloop__item { flex: none; margin-right: var(--logoloop-gap); }
-.logoloop--fade { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }

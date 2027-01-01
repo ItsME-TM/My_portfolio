@@ -5,6 +5,5 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   base: "./",
-  assetsInclude: ["**/*.glb"],
-  build: { outDir: "..", emptyOutDir: false, assetsInlineLimit: 0, chunkSizeWarningLimit: 4000 },
+  build: { outDir: "..", emptyOutDir: false, assetsInlineLimit: 0, chunkSizeWarningLimit: 800 },
 });
