@@ -10,7 +10,7 @@
       as="image"
       type="image/webp"
       href="images/background.webp"
-      media="(min-width: 601px)"
+      media="(min-width: 601px) and (min-aspect-ratio: 1001/1000)"
       fetchpriority="high"
     />
     <link
@@ -18,7 +18,7 @@
       as="image"
       type="image/webp"
       href="images/phone-background.webp"
-      media="(max-width: 600px)"
+      media="(max-width: 600px), (max-aspect-ratio: 1/1)"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="style.css" />
@@ -694,7 +694,9 @@
             img.loading = "eager";
           });
         };
-        photo.src = window.matchMedia("(max-width: 600px)").matches
+        photo.src = window.matchMedia(
+          "(max-width: 600px), (max-aspect-ratio: 1/1)",
+        ).matches
           ? "images/phone-background.webp"
           : "images/background.webp";
       })();
@@ -706,43 +708,48 @@
         const canvas = document.getElementById("particleCanvas");
         if (!canvas) return;
 
+        const header = document.getElementById("header");
+        const nav = header.querySelector("nav");
+        // Same rule as the header background in style.css: here the photo stands
+        // below the words, on wider screens it stands to the right of them
+        const photoBelow = window.matchMedia(
+          "(max-width: 600px), (max-aspect-ratio: 1/1)",
+        );
+
         // Sizing
         function sizeCanvas() {
-          // Make canvas responsive to header container width
-          const container = document.getElementById("particle-text");
-          const width = window.innerWidth;
-          const isMobile = width < 768;
-
-          // Adjust height based on device - much taller on mobile for multi-line text
-          let height;
-          if (isMobile) {
-            height = Math.max(400, Math.floor(width * 0.9));
-          } else {
-            height = Math.max(500, Math.floor(width * 0.5));
-          }
-
+          const width = header.clientWidth;
           canvas.width = width;
-          canvas.height = height;
+          // Much taller on mobile for multi-line text
+          canvas.height =
+            width < 768
+              ? Math.max(400, Math.floor(width * 0.9))
+              : Math.max(500, Math.floor(width * 0.5));
+          // Tall tablets: reach down to the photo
+          if (photoBelow.matches) {
+            canvas.height = Math.max(
+              canvas.height,
+              Math.floor(header.clientHeight * 0.45),
+            );
+          }
         }
         sizeCanvas();
-        window.addEventListener("resize", sizeCanvas);
 
         const ctx = canvas.getContext("2d");
 
-        // Different text for mobile (multi-line) vs desktop (single line)
         const isMobileView = window.innerWidth < 768;
-        // Mobile uses arrays for multi-line display, desktop uses strings
-        const words = isMobileView
-          ? [
-              ["Welcome", "to my", "Portfolio"],
-              ["Hi, I'm", "Thushan", "Ranasinghe"],
-              ["Associate", "Software", "Engineer"],
-            ]
-          : [
-              "Associate Software Engineer",
-              "Hi, I'm Thushan Malaka Ranasinghe",
-              "Welcome to my PortFolio",
-            ];
+        // Stacked lines go above the photo, the full sentences go beside it
+        const stackedWords = [
+          ["Welcome", "to my", "Portfolio"],
+          ["Hi, I'm", "Thushan", "Ranasinghe"],
+          ["Associate", "Software", "Engineer"],
+        ];
+        const sentences = [
+          "Associate Software Engineer",
+          "Hi, I'm Thushan Malaka Ranasinghe",
+          "Welcome to my PortFolio",
+        ];
+        const wordCount = sentences.length;
 
         /** Utility types as comments for clarity
          * Particle has pos, vel, acc, target, colors
@@ -894,61 +901,112 @@
           }
         };
 
-        function nextWord(word) {
+        // The empty black part of the header, in canvas coordinates
+        function freeArea() {
+          const width = header.clientWidth;
+          const height = header.clientHeight;
+          const top = canvas.getBoundingClientRect().top;
+          const offset = top - header.getBoundingClientRect().top;
+          const navBottom = nav.getBoundingClientRect().bottom - top;
+          const left = width * 0.05;
+          let right = width * 0.95;
+          let bottom = height - offset - 20;
+          if (photoBelow.matches) {
+            // The head in phone-background.webp starts at half the header height
+            bottom = height * 0.49 - offset;
+          } else {
+            // background.webp is 1920x1080, drawn to cover and aligned right.
+            // The photo takes its last 560 pixels.
+            const scale = Math.max(width / 1920, height / 1080);
+            right = width - 560 * scale - 20;
+          }
+          return { left, right, top: navBottom + 10, bottom };
+        }
+
+        // Every way to break a sentence into the given number of lines
+        function breakInto(parts, count) {
+          if (count === 1) return [[parts.join(" ")]];
+          const result = [];
+          for (let i = 1; i <= parts.length - count + 1; i++) {
+            for (const rest of breakInto(parts.slice(i), count - 1)) {
+              result.push([parts.slice(0, i).join(" "), ...rest]);
+            }
+          }
+          return result;
+        }
+
+        // Picks the lines, text size and position that keep a word off the photo
+        function layoutWord(index) {
+          const area = freeArea();
+          const width = area.right - area.left;
+          const height = area.bottom - area.top;
+          const stacked = photoBelow.matches;
+          const maxSize = stacked
+            ? Math.max(50, canvas.width * 0.13)
+            : Math.max(60, canvas.width * 0.065);
+
+          ctx.font = "bold 100px Arial";
+          const fit = (lines) => {
+            const widest = Math.max(
+              ...lines.map((line) => ctx.measureText(line).width),
+            );
+            return Math.floor(
+              Math.min(
+                maxSize,
+                (width / widest) * 100,
+                height / (lines.length * 1.3),
+              ),
+            );
+          };
+
+          let lines = stackedWords[index];
+          let size = fit(lines);
+          if (!stacked) {
+            // One line when it stays easy to read, otherwise as many as help
+            const parts = sentences[index].split(" ");
+            size = 0;
+            for (let n = 1; n <= parts.length && size < 48; n++) {
+              for (const option of breakInto(parts, n)) {
+                if (fit(option) > size) {
+                  lines = option;
+                  size = fit(option);
+                }
+              }
+            }
+          }
+
+          const lineHeight = size * 1.3;
+          const block = lines.length * lineHeight;
+          const wanted = stacked
+            ? canvas.height * 0.1
+            : canvas.height * 0.4 - block / 2;
+          const start = Math.max(
+            area.top,
+            Math.min(wanted, area.bottom - block),
+          );
+          return {
+            lines,
+            size,
+            lineHeight,
+            x: area.left,
+            y: start + lineHeight / 2,
+          };
+        }
+
+        function nextWord(index) {
           const off = document.createElement("canvas");
           off.width = canvas.width;
           off.height = canvas.height;
           const octx = off.getContext("2d");
           octx.fillStyle = "white";
 
-          // Responsive font size based on screen width
-          const isMobile = canvas.width < 768;
-          const isTablet = canvas.width >= 768 && canvas.width < 1024;
-
-          let base;
-          let textX;
-          let maxWidth;
-          let textY;
-
-          if (isMobile) {
-            // Mobile: larger and wider font for multi-line display
-            base = Math.max(50, Math.floor(canvas.width * 0.13));
-            textX = canvas.width * 0.05;
-            maxWidth = canvas.width * 0.95;
-            textY = canvas.height * 0.2; // Start higher for multi-line
-          } else if (isTablet) {
-            // Tablet: medium sizing
-            base = Math.max(45, Math.floor(canvas.width * 0.06));
-            textX = canvas.width * 0.05;
-            maxWidth = canvas.width * 0.75;
-            textY = canvas.height * 0.4;
-          } else {
-            // Desktop: original sizing
-            base = Math.max(60, Math.floor(canvas.width * 0.065));
-            textX = canvas.width * 0.05;
-            maxWidth = canvas.width * 0.6;
-            textY = canvas.height * 0.4;
-          }
-
-          octx.font = `bold ${base}px Arial`;
+          const layout = layoutWord(index);
+          octx.font = `bold ${layout.size}px Arial`;
           octx.textAlign = "left";
           octx.textBaseline = "middle";
-
-          // Handle multi-line text (array) vs single line (string)
-          if (Array.isArray(word)) {
-            // Multi-line: draw each line with proper spacing
-            const lineHeight = base * 1.3;
-            const totalHeight = word.length * lineHeight;
-            // Position text higher on mobile (at about 12% from top)
-            const startY = canvas.height * 0.1 + lineHeight / 2;
-
-            word.forEach((line, index) => {
-              octx.fillText(line, textX, startY + index * lineHeight, maxWidth);
-            });
-          } else {
-            // Single line
-            octx.fillText(word, textX, textY, maxWidth);
-          }
+          layout.lines.forEach((line, i) => {
+            octx.fillText(line, layout.x, layout.y + i * layout.lineHeight);
+          });
 
           const imageData = octx.getImageData(
             0,
@@ -1086,16 +1144,27 @@
           // After word is formed and held for holdDuration, transition to next word
           if (isWordFormed && frameCount - wordFormedFrame > holdDuration) {
             isWordFormed = false;
-            wordIndex = (wordIndex + 1) % words.length;
-            nextWord(words[wordIndex]);
+            wordIndex = (wordIndex + 1) % wordCount;
+            nextWord(wordIndex);
           }
 
           animationId = requestAnimationFrame(animate);
         }
 
         // Init
-        nextWord(words[0]);
+        nextWord(0);
         animate();
+
+        // Fit the words again when the window changes size
+        let headerSize = `${header.clientWidth}x${header.clientHeight}`;
+        window.addEventListener("resize", function () {
+          const newSize = `${header.clientWidth}x${header.clientHeight}`;
+          if (newSize === headerSize) return;
+          headerSize = newSize;
+          sizeCanvas();
+          isWordFormed = false;
+          nextWord(wordIndex);
+        });
 
         // Pause while the header is off screen, so the rest of the page scrolls smoothly
         if ("IntersectionObserver" in window) {
